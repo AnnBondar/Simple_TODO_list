@@ -1,0 +1,52 @@
+﻿@page "/todo"
+@rendermode InteractiveServer
+
+<PageTitle>TODO List</PageTitle>
+
+<h3>TODO List</h3>
+
+<div class="mb-3">
+    <input class="form-control"
+           @bind="newTask"
+           placeholder="Enter a task" />
+</div>
+
+<button class="btn btn-primary mb-3"
+        @onclick="AddTask">
+    Add Task
+</button>
+
+@if (tasks.Count == 0)
+{
+    <p>No tasks yet.</p>
+}
+else
+{
+    <ul class="list-group">
+        @foreach (var task in tasks)
+        {
+            <li class="list-group-item">
+                @task
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    private string newTask = "";
+
+    private List<string> tasks = new()
+    {
+        "Learn Blazor",
+        "Create TODO component"
+    };
+
+    private void AddTask()
+    {
+        if (!string.IsNullOrWhiteSpace(newTask))
+        {
+            tasks.Add(newTask);
+            newTask = "";
+        }
+    }
+}
